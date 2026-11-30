@@ -287,6 +287,9 @@
         font-size: 22px;
         font-weight: 700;
     }
+    .lead span {
+        color: var(--pink);
+    }
 
     .about-text ul {
         list-style: none;
