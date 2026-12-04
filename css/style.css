@@ -340,6 +340,72 @@
     }
     
 
+    /* === SHPORTA ===*/
+
+    .cart-page {
+        padding: 40px 60px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    .cart-page h1 {
+        text-align: center;
+        font-size: 40px;
+    }
+    .cart-item {
+        background-color: var(--white);
+        padding: 16px 20px;
+        border-radius: 16px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 12px;
+    }
+    .cart-item span:first-child {
+        flex: 1;
+        font-weight: 600;
+    }
+    .cart-item span:nth-child(2) {
+        color: var(--pink);
+        font-weight: 800;
+    }
+    .remove {
+        border: none;
+        background: none;
+        font-size: 18px;
+        color: var(--gray);
+        cursor: pointer;
+        transition: color 0.3s;
+    }
+    .remove:hover {
+        color: var(--pink);
+    }
+    .cart-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 22px;
+        font-weight: 800;
+        border-top: 2px solid var(--pink-light);
+        padding-top: 16px;
+        margin: 24px 0;
+    }
+    #cart-empty {
+        text-align: center;
+        color: var(--gray);
+    }
+
+    #cart-empty a {
+        color: var(--pink);
+        font-weight: 600;
+    }
+    .cart-page .btn {
+        display: block;
+        text-align: center;
+    }
+
+
+
     @media (max-width: 1024px) {
 
     .cards {                                         
@@ -349,7 +415,9 @@
         .hero,
         .Best,
         .why-us,
-        .about,
+        .about {
+            padding: 60px 40px;
+        }
         .info {
             padding: 0 40px 60px;
         }
@@ -380,7 +448,9 @@
         .hero,
         .Best,
         .why-us,
-        .about, 
+        .about {
+            padding: 40px 20px;
+        }
         .info {
             padding: 0 20px 40px;
         }
@@ -417,6 +487,9 @@
         .info-card {
             flex-direction: column;
             gap: 10px;
+        }
+        .cart-page {
+            padding: 30px 20px;
         }
 
     }
