@@ -32,7 +32,7 @@
             </ul>
         </nav>
 
-        <a href="#" class="cart-btn">
+        <a href="cart.html" class="cart-btn">
             🛒 <span class="cart-count" id="cartCount">0</span>
         </a>
 
@@ -46,7 +46,7 @@
         <section class="menu-grid">
 
             <article class="card strawberry">
-                <img src="c:\Users\samed\Desktop\images\strawberry-banana-smoothie-recipe-1x1-1.jpg" alt="Strawberry Smoothie">
+                <img src="images/strawberry-banana-smoothie-recipe-1x1-1.jpg" alt="Strawberry Smoothie">
 
                 <div class="top">Strawberry</div>
 
@@ -62,7 +62,7 @@
             </article>
 
             <article class="card banana">
-                <img src="c:\Users\samed\Desktop\images\Banana-Smoothie-5.jpg" alt="Banana Smoothie">
+                <img src="images/close-up-banana-shake_23-2151006048.avif" alt="Banana Smoothie">
 
                 <div class="top">Banana</div>
 
@@ -78,7 +78,7 @@
             </article>
 
             <article class="card blueberry">
-                <img src="c:\Users\samed\Desktop\images\blueberry-smoothie.jpg" alt="Blueberry Smoothie">
+                <img src="images/blueberry-smoothie.jpg" alt="Blueberry Smoothie">
 
                 <div class="top">Blueberry</div>
 
@@ -94,7 +94,7 @@
             </article>
 
             <article class="card apple">
-                <img src="c:\Users\samed\Desktop\images\greenapple.jpg" alt="Green Apple Smoothie">
+                <img src="images/greenapple.jpg" alt="Green Apple Smoothie">
 
                 <div class="top">Green Apple</div>
 
@@ -110,7 +110,7 @@
             </article>
 
             <article class="card mango">
-                <img src="c:\Users\samed\Desktop\images\mango.jpg" alt="Mango Smoothie">
+                <img src="images/mango.jpg" alt="Mango Smoothie">
 
                 <div class="top">Mango</div>
 
@@ -126,7 +126,7 @@
             </article>
 
             <article class="card kiwi">
-                <img src="c:\Users\samed\Desktop\images\kiwi.jpg" alt="Kiwi Smoothie">
+                <img src="images/kiwi.jpg" alt="Kiwi Smoothie">
 
                 <div class="top">Kiwi</div>
 
@@ -149,7 +149,70 @@
         <p>© 2026 Fresh Smoothies | Prishtinë | info@freshsmoothies.com</p>
     </footer>
 
-       <script src="js/menu.js"></script>
+    <div class="menu-modal" id="menuModal"hidden>
+        <div class="menu-modal-box" role="dialog"aria-modal="true" aria-labelledby="ModalTitle">
+            <h2 id="menuModalTitle">Added to Cart</h2>
+            <p id="menuModalDesc">Your smoothie has been added to the cart.</p>
+
+            <fieldset class="menu-opt">
+                <legend>Choose milk</legend>
+                <label>
+                    <input type="radio" name="milk" value="With lactose" checked>
+                    With Lactose
+                </label>
+                <label>
+                    <input type="radio" name="milk" value="Lactose-free">
+                    Lactose-Free
+                </label>
+                <label>
+                    <input type="radio" name="milk" value="Almond milk">
+                    Almond Milk
+                </label>
+            </fieldset>
+
+            <fieldset class="menu-opt">
+                <legend>Choose size</legend>
+                <label>
+                    <input type="radio" name="size" value="Small" data-price="0" >
+                    Small
+                </label>
+                <label>
+                    <input type="radio" name="size" value="Medium" data-price="0.5">
+                    Medium
+                </label>
+                <label>
+                    <input type="radio" name="size" value="Large" data-price="1">
+                    Large
+                </label>
+            </fieldset>
+
+            <fieldset class="menu-opt">
+                <legend>Extras (+€0.20 each)</legend>
+                <label>
+                    <input type="checkbox" name="extras" value="Honey" data-price="0.2">
+                    Honey
+                </label>
+                <label>
+                    <input type="checkbox" name="extras" value="Protein" data-price="0.2">
+                    Protein
+                </label>
+                <label>
+                    <input type="checkbox" name="extras" value="Whipped cream" data-price="0.2">
+                    Whipped Cream
+                </label>
+            </fieldset>
+
+            <div class="menu-modal-footer">
+                <strong id="menuModalTotal">0.00€</strong>
+                <button type="button" class="menu-cancel" id="menuModalCancel">Cancel</button>
+                <button type="button" class="menu-confirm" id="menuModalConfirm">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="menu-toast" id="menuToast" role="status"></div>
+
+       <script src="menu.js"></script>
    
 
 </body>
