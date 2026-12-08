@@ -39,18 +39,15 @@ function updateTotal() {
 }
 
 function openModal(card) {
-
     current.name = card.querySelector("h3").textContent;
 
     const priceText = card.querySelector(".price").textContent;
-
     current.base = parseFloat(priceText.replace("€", "").trim());
 
     title.textContent = current.name;
     description.textContent = "Choose your options for " + current.name;
 
     modal.querySelector('input[name="milk"][value="With lactose"]').checked = true;
-
     modal.querySelector('input[name="size"][value="Medium"]').checked = true;
 
     modal.querySelectorAll('input[name="extras"]').forEach(function(extra) {
@@ -78,29 +75,25 @@ function showToast(message) {
 }
 
 function updateCartCount() {
-    let basket = [];
+    let cart = [];
 
     try {
-        basket = JSON.parse(localStorage.getItem("basket")) || [];
+        cart = JSON.parse(localStorage.getItem("cart")) || [];
     } catch(error) {
-        basket = [];
+        cart = [];
     }
 
-    cartCount.textContent = basket.length;
+    cartCount.textContent = cart.length;
 }
 
 document.querySelectorAll(".add-to-cart").forEach(function(button) {
-
     button.addEventListener("click", function() {
-
         const card = button.closest(".card");
 
         if (card) {
             openModal(card);
         }
-
     });
-
 });
 
 modal.addEventListener("change", updateTotal);
@@ -108,23 +101,18 @@ modal.addEventListener("change", updateTotal);
 cancelBtn.addEventListener("click", closeModal);
 
 modal.addEventListener("click", function(event) {
-
     if (event.target === modal) {
         closeModal();
     }
-
 });
 
 document.addEventListener("keydown", function(event) {
-
     if (event.key === "Escape" && !modal.hidden) {
         closeModal();
     }
-
 });
 
 confirmBtn.addEventListener("click", function() {
-
     const extras = [];
 
     modal.querySelectorAll('input[name="extras"]:checked').forEach(function(extra) {
@@ -146,25 +134,26 @@ confirmBtn.addEventListener("click", function() {
         price: calcTotal()
     };
 
-    let basket = [];
+    let cart = [];
 
     try {
-        basket = JSON.parse(localStorage.getItem("basket")) || [];
+        cart = JSON.parse(localStorage.getItem("cart")) || [];
     } catch(error) {
-        basket = [];
+        cart = [];
     }
 
-    basket.push(item);
+    cart.push(item);
 
-    localStorage.setItem("basket", JSON.stringify(basket));
+    localStorage.setItem("cart", JSON.stringify(cart));
 
     updateCartCount();
 
     closeModal();
 
-    showToast("Added " + item.name + " to basket!");
-
+    showToast("Added " + item.name + " to cart!");
 });
+
 updateCartCount();
+
 
 
