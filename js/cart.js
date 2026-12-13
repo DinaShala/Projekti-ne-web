@@ -46,11 +46,20 @@ function renderCart() {
     cart.forEach(function (item, index) {
         total = total + item.price;
 
-        list.innerHTML += `
-            <div class="cart-item">
-                <span>${item.name}</span>
-                <span>${item.price.toFixed(2)}€</span>
-                <button class="remove" onclick="removeFromCart(${index})">✕</button>
+    let details = '';
+    if (item.size) {
+        details = item.size + ' · ' + item.milk;
+    }
+    
+    if (item.extras && item.extras.length > 0) {
+         details = details + ' · ' + item.extras.join(', ');
+        }
+
+    list.innerHTML += `
+        <div class="cart-item">
+           <span>${item.name}<small>${details}</small></span>
+            <span>${item.price.toFixed(2)}€</span>
+            <button class="remove" onclick="removeFromCart(${index})">✕</button>
             </div>
         `;
     });

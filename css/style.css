@@ -17,8 +17,13 @@
         font-family: 'Poppins', Arial, sans-serif;
         background: var(--bg);
         color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
     }
-
+     main {
+        flex: 1;
+    }
     img {
         max-width: 100%;
         display: block;
@@ -346,6 +351,7 @@
         padding: 40px 60px;
         max-width: 700px;
         margin: 0 auto;
+        width: 100%;
     }
     .cart-page h1 {
         text-align: center;
@@ -365,6 +371,24 @@
     .cart-item span:first-child {
         flex: 1;
         font-weight: 600;
+    }
+    .cart-item small {
+        display: block;
+        font-weight: 400;
+        font-size: 13px;
+        color: var(--gray);
+    }
+    .cart-item::before {
+        content: "🥤";
+        font-size: 26px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--pink-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
     }
     .cart-item span:nth-child(2) {
         color: var(--pink);
@@ -402,9 +426,150 @@
     .cart-page .btn {
         display: block;
         text-align: center;
+        width: 100%;
+    }
+    
+    .cart-subtitle {
+        text-align: center;
+        color: var(--gray);
+        margin-top: -10px;
+        margin-bottom: 30px;
+    }
+
+    .summary {
+        background-color: var(--white);
+        padding: 24px;
+        border-radius: 16px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        margin-top: 24px;
+    }
+
+    .summary .cart-total {
+        border-top: none;
+        padding-top: 0;
+        margin-top: 0;
+    }
+
+    .continue {
+        display: block;
+        text-align: center;
+        margin-top: 16px;
+        color: var(--gray);
+        font-weight: 600;
+    }
+
+    .continue:hover {
+        color: var(--pink);
     }
 
 
+        /* === PAGESA === */
+
+    #checkout {
+        background-color: var(--white);
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        margin-top: 30px;
+    }
+    #checkout label {
+        display: block;
+        margin-top: 12px;
+        font-weight: 600; 
+    }
+    #checkout input[type="text"],
+    #checkout input[type="tel"] {
+        width: 100%;
+        padding: 10px 14px;
+        margin-top: 6px;
+        border: 1px solid var(--pink-light);
+        border-radius: 8px;
+        font-family: inherit;
+    }
+    #checkout input:focus {
+        outline: none;
+        border-color: var(--pink);
+    }
+    #checkout .row {
+        display: flex;
+        gap: 15px;
+    }
+    #checkout .row div {
+        flex: 1;
+    }
+    #checkout-error {
+        color: var(--pink);
+        font-weight: 600;
+    }
+    #success {
+        text-align: center;
+    }
+    #checkout h2 {
+        margin-top: 0;
+    }
+    #checkout .btn {
+        margin-top: 10px;
+    }
+        .popup {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 200;
+        padding: 20px;
+    }
+
+    .popup[hidden] {
+        display: none;
+    }
+
+    .popup-box {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 16px;
+        max-width: 380px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .popup-box h2 {
+        margin-top: 0;
+    }
+
+    .popup-box p {
+        color: var(--gray);
+    }
+
+    .popup-box .btn {
+        display: block;
+        margin-top: 10px;
+    }
+
+    .btn-outline {
+        background: none;
+        color: var(--pink);
+        border: 2px solid var(--pink);
+    }
+
+    .btn-outline:hover {
+        background: var(--pink-light);
+    }
+
+    .link-btn {
+        margin-top: 16px;
+        border: none;
+        background: none;
+        color: var(--gray);
+        font-family: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .link-btn:hover {
+        color: var(--pink);
+    }
 
     @media (max-width: 1024px) {
 
