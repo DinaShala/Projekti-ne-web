@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Fresh Smoothies | Register</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    
+    <header class="site-header">
+
+        <a class="logo" href="index.html">
+            🍓 Fresh<span>Smoothies</span>
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html" class="active">Register</a></li>
+            </ul>
+        </nav>
+
+        <a href="cart.html" class="cart-btn">
+            🛒 <span class="cart-count" id="cartCount">0</span>
+        </a>
+
+    </header>
+
+    <main class="register-main">
+
+        <div class="card">
+
+            <h1>Create Account</h1>
+
+            <form id="registerForm">
+
+                <label for="name">Emri</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="surname">Mbiemri</label>
+                <input
+                    type="text"
+                    id="surname"
+                    placeholder="Enter your surname"
+                    required
+                >
+
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="phone">Numri i telefonit</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter your phone number"
+                    required
+                >
+
+                <label for="password">Fjalëkalimi</label>
+
+                <div class="pass-row">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="button" id="togglePassword">
+                        👁️
+                    </button>
+
+                </div>
+
+                <button type="submit" class="register-btn">Register</button>
+
+                <p class="bottom">
+                    Keni nje llogari?
+                    <a href="login.html">Log In</a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <p>© 2024 Fresh Smoothies | Prishtine | info@freshsmoothies.com</p>
+
+    </footer>
+
+    <script src="register.js"></script>
+    
+</body>
+</html>
