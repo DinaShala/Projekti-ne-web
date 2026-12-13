@@ -38,6 +38,7 @@
         <main>
             <section class="cart-page">
                 <h1>Shporta ime 🛒</h1>
+                <p class="cart-subtitle">Verifiko porosinë para pagesës</p>
 
                 <div id="cart-items">
 
@@ -45,14 +46,67 @@
 
                 <p id="cart-empty">Shporta është bosh. <a href="menu.html">Shko te menu</a></p>
                 
+                <div class="summary">
                 <div class="cart-total">
                     <span>Totali:</span>
                     <span id="total">0.00€</span>
                 </div>
 
-                <a href="#" class="btn">Paguaj</a>
+               <button id="pay-btn" class="btn"
+               type="button">Paguaj</button>
+                </div>
+
+               <a href="menu.html" class="continue">← Dëshiron të vazhdoni blerjen</a>
+
+               <form id="checkout" hidden>
+                <h2>Të dhënat e porosisë</h2>
+                <label for="c-name">Emri dhe Mbiemri</label>
+                <input id="c-name" type="text" placeholder="p.sh. Arta Krasniqi">
+                <label for="c-address">Adresa</label>
+                <input id="c-address" type="text" placeholder="Rruga, numri, qyteti">
+
+                <label for="c-phone">Telefoni</label>
+                 <input id="c-phone" type="tel" placeholder="044 123 456">
+                 <p class="label">Mënyra e pagesë</p>
+                 <label class="radio"><input type="radio" name="payment" value="cash" checked> 💵 Para në dorë</label>
+                 <label class="radio"><input type="radio" name="payment" value="card"> 💳 Kartë</label>
+               
+                <div id="card-fields" hidden>
+                <label for="c-card">Numri i kartës</label>
+               <input id="c-card" type="text" maxlength="19" placeholder="4242 4242 4242 4242">
+               
+               <div class="row">
+                 <div>
+                <label for="c-exp">Skadon</label>
+                  <input id="c-exp" type="text" maxlength="5" placeholder="MM/YY">
+                    </div>
+                 <div>
+                    <label for="c-cvv">CVV</label>
+                    <input id="c-cvv" type="text" maxlength="3" placeholder="123">
+                        </div>
+                            </div>
+                                </div>
+                <p id="checkout-error"></p>
+                <button class="btn" type="submit">Konfirmo porosinë</button>
+                </form>
+
+                <div id="success" hidden>
+                    <h2>🎉 Faleminderit për porosinë!</h2>
+                    <p>Smoothie-t tuaj po përgatiten dhe do t'ju arrijnë së shpejti.</p>
+                    <a href="index.html" class="btn">Kthehu te Home</a>
+                </div>
+
             </section>
             
+            <div id="account-popup" class="popup" hidden>
+             <div class="popup-box">
+                <h2>A ke llogari? 👤</h2>
+                <p>Kyçu që ta ruash porosinë, ose vazhdo pa llogari.</p>                 
+                <a href="login.html" class="btn">Kyçu</a>
+                <a href="register.html" class="btn btn-outline">Regjistrohu</a>
+                 <button id="guest-btn" type="button" class="link-btn">Vazhdo pa llogari →</button>
+                </div>
+            </div>
         
         </main>
        
@@ -61,6 +115,7 @@
          </footer>
     
          <script src="js/cart.js"></script>
+         <script src="js/pagesa.js"></script>
         
 
     </body>
