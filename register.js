@@ -14,6 +14,7 @@ form.addEventListener("submit", function (event) {
   const users = JSON.parse(localStorage.getItem("users")) || [];
   users.push(user);
   localStorage.setItem("users", JSON.stringify(users));
+  localStorage.setItem("currentUser", user.email);
 
   window.location.href = "cart.html";
 });
