@@ -9,7 +9,7 @@ payBtn.addEventListener('click', function (){
         alert('Shporta është bosh!');
         return;
     }
-     if (!localStorage.getItem('session')) {
+     if (!localStorage.getItem('currentUser')) {
     
     if (confirm('❗Ju lutemi sigurohuni që jeni kyçur në llogarinë tuaj, në mënyrë që të vazhdoni me pagesën. Nëse nuk keni llogari, mund ta krijoni shpejt. Klikoni OK për të vazhduar.')) {
         window.location.href = 'login.html';
