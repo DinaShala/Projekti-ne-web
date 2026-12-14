@@ -9,12 +9,12 @@ payBtn.addEventListener('click', function (){
         alert('Shporta është bosh!');
         return;
     }
-    if (!localStorage.getItem('session')) {
+     if (!localStorage.getItem('session')) {
     
-    if (confirm('A ke llogari? Kliko OK për t\'u kyçur, ose Cancel për të vazhduar pa llogari.')) {
+    if (confirm('❗Ju lutemi sigurohuni që jeni kyçur në llogarinë tuaj, në mënyrë që të vazhdoni me pagesën. Nëse nuk keni llogari, mund ta krijoni shpejt. Klikoni OK për të vazhduar.')) {
         window.location.href = 'login.html';
-        return;
         }
+        return;
     }
 
     checkout.hidden = false;
