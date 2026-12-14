@@ -31,12 +31,29 @@ loginForm.addEventListener("submit", function(event) {
         message.textContent = "Ju lutem plotësoni të gjitha fushat!";
         message.style.color = "red";
 
-    } else {
+  } else {
 
-        message.textContent = "Të dhënat u pranuan me sukses!";
-        message.style.color = "green";
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const user = users.find(function(u) {
+        return u.email === emailValue.toLowerCase() && u.password === passwordValue;
+    });
 
-    }
+    localStorage.setItem("currentUser", JSON.stringify({
+        firstName: user.firstName,
+        lastName: user.lastName,
+        email: user.email,
+        phone: user.phone
+    }));
+
+    message.textContent = "U kyçe me sukses! Po të çojmë te pagesa...";
+    message.style.color = "green";
+
+    setTimeout(function() {
+        window.location.href = "pagesa.js";
+    }, 1000);
+
+}
 
 });
+
 
