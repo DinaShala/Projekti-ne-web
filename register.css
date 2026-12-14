@@ -266,6 +266,13 @@ body {
         font-size: 13px;
         color: rgba(255, 255, 255, 0.85);
     }
+
+    .site-footer .logo,
+    .site-footer .logo span,
+    .site-footer h3,
+    .site-footer a {
+           color: white !important;
+  }
     .site-footer .logo span {
         color: var(--pink-light);
     }
